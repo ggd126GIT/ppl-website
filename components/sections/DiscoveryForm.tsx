@@ -41,13 +41,21 @@ export function DiscoveryForm() {
     }
 
     setStatus("submitting")
-    await fetch("/api/discovery", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(form),
-    })
-    setStatus("success")
-    setForm(initialState)
+    try {
+      const response = await fetch("/api/discovery", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      })
+      if (!response.ok) {
+        throw new Error("Request failed")
+      }
+      setStatus("success")
+      setForm(initialState)
+    } catch {
+      setStatus("idle")
+      setError("Something went wrong. Please try again.")
+    }
   }
 
   if (status === "success") {

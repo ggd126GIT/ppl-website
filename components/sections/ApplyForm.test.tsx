@@ -58,4 +58,20 @@ describe("ApplyForm", () => {
     expect(call[1].body).toBeInstanceOf(FormData)
     expect(await screen.findByText(/thanks/i)).toBeInTheDocument()
   })
+
+  it("shows an error message when the request fails", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, json: async () => ({ success: false }) }))
+    render(<ApplyForm jobs={jobs} />)
+    fireEvent.change(screen.getByLabelText(/first name/i), { target: { value: "Jane" } })
+    fireEvent.change(screen.getByLabelText(/last name/i), { target: { value: "Doe" } })
+    fireEvent.change(screen.getByLabelText(/^email/i), { target: { value: "jane@example.com" } })
+    fireEvent.change(screen.getByLabelText(/position/i), { target: { value: "network-administrator" } })
+    fireEvent.change(screen.getByLabelText(/cv/i), {
+      target: { files: [makeFile("resume.pdf", "application/pdf", 1024)] },
+    })
+    fireEvent.click(screen.getByRole("button", { name: /submit application/i }))
+
+    expect(await screen.findByText(/something went wrong/i)).toBeInTheDocument()
+    expect(screen.queryByText(/thanks/i)).not.toBeInTheDocument()
+  })
 })

@@ -55,13 +55,21 @@ export function ContactForm() {
     }
 
     setStatus("submitting")
-    await fetch("/api/contact", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(form),
-    })
-    setStatus("success")
-    setForm(initialState)
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      })
+      if (!response.ok) {
+        throw new Error("Request failed")
+      }
+      setStatus("success")
+      setForm(initialState)
+    } catch {
+      setStatus("idle")
+      setError("Something went wrong. Please try again.")
+    }
   }
 
   if (status === "success") {

@@ -25,4 +25,17 @@ describe("ContactForm", () => {
     await waitFor(() => expect(fetch).toHaveBeenCalledWith("/api/contact", expect.objectContaining({ method: "POST" })))
     expect(await screen.findByText(/thanks/i)).toBeInTheDocument()
   })
+
+  it("shows an error message when the request fails", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, json: async () => ({ success: false }) }))
+    render(<ContactForm />)
+    fireEvent.change(screen.getByLabelText(/first name/i), { target: { value: "Jane" } })
+    fireEvent.change(screen.getByLabelText(/last name/i), { target: { value: "Doe" } })
+    fireEvent.change(screen.getByLabelText(/^email/i), { target: { value: "jane@example.com" } })
+    fireEvent.change(screen.getByLabelText(/message/i), { target: { value: "Hello there." } })
+    fireEvent.click(screen.getByRole("button", { name: /send message/i }))
+
+    expect(await screen.findByText(/something went wrong/i)).toBeInTheDocument()
+    expect(screen.queryByText(/thanks/i)).not.toBeInTheDocument()
+  })
 })

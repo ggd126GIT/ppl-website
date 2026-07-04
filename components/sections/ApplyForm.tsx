@@ -2,7 +2,7 @@
 
 import { useState, FormEvent } from "react"
 import { Button } from "@/components/ui/Button"
-import { isValidEmail, isValidCvFile } from "@/lib/validation"
+import { isValidEmail, isValidCvFile, MAX_CV_SIZE_BYTES } from "@/lib/validation"
 import type { Job } from "@/data/jobs"
 
 export interface ApplyFormProps {
@@ -22,7 +22,7 @@ export function ApplyForm({ jobs }: ApplyFormProps) {
     const file = event.target.files?.[0] ?? null
     setError(null)
     if (file && !isValidCvFile(file)) {
-      const isTooLarge = file.size > 2 * 1024 * 1024
+      const isTooLarge = file.size > MAX_CV_SIZE_BYTES
       setError(
         isTooLarge
           ? "CV file must be under 2MB."
@@ -63,8 +63,16 @@ export function ApplyForm({ jobs }: ApplyFormProps) {
     formData.set("cv", cv)
 
     setStatus("submitting")
-    await fetch("/api/apply", { method: "POST", body: formData })
-    setStatus("success")
+    try {
+      const response = await fetch("/api/apply", { method: "POST", body: formData })
+      if (!response.ok) {
+        throw new Error("Request failed")
+      }
+      setStatus("success")
+    } catch {
+      setStatus("idle")
+      setError("Something went wrong. Please try again.")
+    }
   }
 
   if (status === "success") {

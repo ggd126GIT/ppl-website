@@ -34,4 +34,16 @@ describe("DiscoveryForm", () => {
     await waitFor(() => expect(fetch).toHaveBeenCalledWith("/api/discovery", expect.objectContaining({ method: "POST" })))
     expect(await screen.findByText(/thanks/i)).toBeInTheDocument()
   })
+
+  it("shows an error message when the request fails", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, json: async () => ({ success: false }) }))
+    render(<DiscoveryForm />)
+    fireEvent.change(screen.getByLabelText(/full name/i), { target: { value: "Jane Doe" } })
+    fireEvent.change(screen.getByLabelText(/^email/i), { target: { value: "jane@example.com" } })
+    fireEvent.change(screen.getByLabelText(/message/i), { target: { value: "Interested in outsourcing." } })
+    fireEvent.click(screen.getByRole("button", { name: /request a consultation/i }))
+
+    expect(await screen.findByText(/something went wrong/i)).toBeInTheDocument()
+    expect(screen.queryByText(/thanks/i)).not.toBeInTheDocument()
+  })
 })

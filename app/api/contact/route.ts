@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server"
 import { sendEmail } from "@/lib/email"
 import { isValidEmail } from "@/lib/validation"
+import { escapeHtml } from "@/lib/format"
 
 export interface ContactPayload {
   firstName: string
@@ -31,12 +32,12 @@ export async function POST(request: Request): Promise<Response> {
     to,
     subject: `New contact form submission from ${body.firstName} ${body.lastName}`,
     html: `
-      <p><strong>Name:</strong> ${body.firstName} ${body.lastName}</p>
-      <p><strong>Company:</strong> ${body.companyName ?? "-"}</p>
-      <p><strong>Designation:</strong> ${body.designation ?? "-"}</p>
-      <p><strong>Email:</strong> ${body.email}</p>
-      <p><strong>Phone:</strong> ${body.phone ?? "-"}</p>
-      <p><strong>Message:</strong> ${body.message}</p>
+      <p><strong>Name:</strong> ${escapeHtml(body.firstName)} ${escapeHtml(body.lastName)}</p>
+      <p><strong>Company:</strong> ${escapeHtml(body.companyName ?? "-")}</p>
+      <p><strong>Designation:</strong> ${escapeHtml(body.designation ?? "-")}</p>
+      <p><strong>Email:</strong> ${escapeHtml(body.email)}</p>
+      <p><strong>Phone:</strong> ${escapeHtml(body.phone ?? "-")}</p>
+      <p><strong>Message:</strong> ${escapeHtml(body.message)}</p>
     `,
   })
 

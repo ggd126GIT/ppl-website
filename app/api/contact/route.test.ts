@@ -61,4 +61,20 @@ describe("POST /api/contact", () => {
       expect.objectContaining({ to: "sales@pplsolutionsinc.com", subject: expect.stringContaining("Jane Doe") })
     )
   })
+
+  it("escapes HTML special characters in the email body", async () => {
+    const response = await POST(
+      makeRequest({
+        ...validBody,
+        message: "Hello <b>there</b> & welcome",
+      })
+    )
+    expect(response.status).toBe(200)
+    const call = vi.mocked(sendEmail).mock.calls[0][0]
+    expect(call.html).toContain("&lt;b&gt;")
+    expect(call.html).toContain("&lt;/b&gt;")
+    expect(call.html).toContain("&amp;")
+    expect(call.html).not.toContain("<b>")
+    expect(call.html).not.toContain("& welcome")
+  })
 })

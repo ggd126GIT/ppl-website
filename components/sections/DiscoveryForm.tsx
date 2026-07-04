@@ -55,7 +55,7 @@ export function DiscoveryForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="grid gap-4 sm:grid-cols-2">
+    <form onSubmit={handleSubmit} noValidate className="grid gap-4 sm:grid-cols-2">
       <div className="sm:col-span-2">
         <label htmlFor="discovery-full-name" className="text-sm font-medium text-gray-900">
           Full Name

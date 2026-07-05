@@ -26,6 +26,7 @@ const initialState: FormState = {
 
 export function ContactForm() {
   const [form, setForm] = useState<FormState>(initialState)
+  const [honeypot, setHoneypot] = useState("")
   const [error, setError] = useState<string | null>(null)
   const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle")
 
@@ -37,6 +38,10 @@ export function ContactForm() {
     event.preventDefault()
     setError(null)
 
+    if (honeypot) {
+      setStatus("success")
+      return
+    }
     if (!form.firstName.trim()) {
       setError("First name is required.")
       return
@@ -158,6 +163,17 @@ export function ContactForm() {
         />
       </div>
       {error && <p className="sm:col-span-2 text-sm text-red-600">{error}</p>}
+      <div aria-hidden="true" className="absolute left-[-9999px] top-auto h-px w-px overflow-hidden">
+        <label htmlFor="contact-hp">Leave this field blank</label>
+        <input
+          id="contact-hp"
+          name="hp"
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+        />
+      </div>
       <div className="sm:col-span-2">
         <Button type="submit" disabled={status === "submitting"}>
           Send Message

@@ -11,11 +11,15 @@ export interface ContactPayload {
   email: string
   phone?: string
   message: string
+  hp?: string
 }
 
 export async function POST(request: Request): Promise<Response> {
   const body = (await request.json()) as Partial<ContactPayload>
 
+  if (body.hp) {
+    return NextResponse.json({ success: true })
+  }
   if (!body.firstName || !body.lastName || !body.email || !body.message) {
     return NextResponse.json({ error: "Missing required fields" }, { status: 400 })
   }

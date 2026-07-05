@@ -9,11 +9,15 @@ export interface DiscoveryPayload {
   companyName?: string
   phone?: string
   message: string
+  hp?: string
 }
 
 export async function POST(request: Request): Promise<Response> {
   const body = (await request.json()) as Partial<DiscoveryPayload>
 
+  if (body.hp) {
+    return NextResponse.json({ success: true })
+  }
   if (!body.fullName || !body.email || !body.message) {
     return NextResponse.json({ error: "Missing required fields" }, { status: 400 })
   }

@@ -11,7 +11,11 @@ export async function POST(request: Request): Promise<Response> {
   const email = formData.get("email")
   const position = formData.get("position")
   const cv = formData.get("cv")
+  const hp = formData.get("hp")
 
+  if (hp) {
+    return NextResponse.json({ success: true })
+  }
   if (
     typeof firstName !== "string" ||
     !firstName ||

@@ -15,6 +15,7 @@ export function ApplyForm({ jobs }: ApplyFormProps) {
   const [email, setEmail] = useState("")
   const [position, setPosition] = useState(jobs[0]?.id ?? "")
   const [cv, setCv] = useState<File | null>(null)
+  const [honeypot, setHoneypot] = useState("")
   const [error, setError] = useState<string | null>(null)
   const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle")
 
@@ -38,6 +39,10 @@ export function ApplyForm({ jobs }: ApplyFormProps) {
     event.preventDefault()
     setError(null)
 
+    if (honeypot) {
+      setStatus("success")
+      return
+    }
     if (!firstName.trim()) {
       setError("First name is required.")
       return
@@ -145,6 +150,17 @@ export function ApplyForm({ jobs }: ApplyFormProps) {
         />
       </div>
       {error && <p className="sm:col-span-2 text-sm text-red-600">{error}</p>}
+      <div aria-hidden="true" className="absolute left-[-9999px] top-auto h-px w-px overflow-hidden">
+        <label htmlFor="apply-hp">Leave this field blank</label>
+        <input
+          id="apply-hp"
+          name="hp"
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+        />
+      </div>
       <div className="sm:col-span-2">
         <Button type="submit" disabled={status === "submitting"}>
           Submit Application

@@ -16,6 +16,7 @@ const initialState: FormState = { fullName: "", email: "", companyName: "", phon
 
 export function DiscoveryForm() {
   const [form, setForm] = useState<FormState>(initialState)
+  const [honeypot, setHoneypot] = useState("")
   const [error, setError] = useState<string | null>(null)
   const [status, setStatus] = useState<"idle" | "submitting" | "success">("idle")
 
@@ -27,6 +28,10 @@ export function DiscoveryForm() {
     event.preventDefault()
     setError(null)
 
+    if (honeypot) {
+      setStatus("success")
+      return
+    }
     if (!form.fullName.trim()) {
       setError("Full name is required.")
       return
@@ -122,6 +127,17 @@ export function DiscoveryForm() {
         />
       </div>
       {error && <p className="sm:col-span-2 text-sm text-red-600">{error}</p>}
+      <div aria-hidden="true" className="absolute left-[-9999px] top-auto h-px w-px overflow-hidden">
+        <label htmlFor="discovery-hp">Leave this field blank</label>
+        <input
+          id="discovery-hp"
+          name="hp"
+          tabIndex={-1}
+          autoComplete="off"
+          value={honeypot}
+          onChange={(e) => setHoneypot(e.target.value)}
+        />
+      </div>
       <div className="sm:col-span-2">
         <Button type="submit" disabled={status === "submitting"}>
           Request a Consultation

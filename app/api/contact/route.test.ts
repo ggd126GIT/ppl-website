@@ -62,6 +62,12 @@ describe("POST /api/contact", () => {
     )
   })
 
+  it("returns a fake success without sending email when the honeypot field is filled", async () => {
+    const response = await POST(makeRequest({ ...validBody, hp: "http://spam.example" }))
+    expect(response.status).toBe(200)
+    expect(sendEmail).not.toHaveBeenCalled()
+  })
+
   it("escapes HTML special characters in the email body", async () => {
     const response = await POST(
       makeRequest({

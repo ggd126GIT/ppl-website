@@ -92,4 +92,12 @@ describe("POST /api/apply", () => {
       })
     )
   })
+
+  it("returns a fake success without sending email when the honeypot field is filled", async () => {
+    const response = await POST(
+      makeFormDataRequest({ ...validFields, hp: "http://spam.example" }, makeFile("cv.pdf", "application/pdf", 1024))
+    )
+    expect(response.status).toBe(200)
+    expect(sendEmail).not.toHaveBeenCalled()
+  })
 })

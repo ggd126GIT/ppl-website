@@ -59,4 +59,10 @@ describe("POST /api/discovery", () => {
       expect.objectContaining({ to: "sales@pplsolutionsinc.com", subject: expect.stringContaining("Jane Doe") })
     )
   })
+
+  it("returns a fake success without sending email when the honeypot field is filled", async () => {
+    const response = await POST(makeRequest({ ...validBody, hp: "http://spam.example" }))
+    expect(response.status).toBe(200)
+    expect(sendEmail).not.toHaveBeenCalled()
+  })
 })

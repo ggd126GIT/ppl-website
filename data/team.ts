@@ -6,7 +6,7 @@ export interface TeamMember {
 
 export const team: TeamMember[] = [
   { name: "Joey Lianko", role: "Chief Operating Officer / Co-founder", photo: "/images/team/joey-lianko.png" },
-  { name: "Tina Loneza", role: "Chief People Officer / Co-founder", photo: "/images/team/tina-loneza.jpg" },
+  { name: "Tina Loneza", role: "Chief People Officer / Co-founder", photo: "/images/team/tina-loneza.png" },
   {
     name: "Roschelle Del Rosario",
     role: "Head of Workforce Management and Business Intelligence",

@@ -1,3 +1,6 @@
+"use client"
+
+import { useState } from "react"
 import Link from "next/link"
 
 const links = [
@@ -10,13 +13,15 @@ const links = [
 ]
 
 export function Navbar() {
+  const [open, setOpen] = useState(false)
+
   return (
     <header className="border-b border-gray-200">
       <nav className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <Link href="/" className="text-xl font-bold text-gray-900">
           .ppl Solutions
         </Link>
-        <ul className="flex gap-6">
+        <ul className="hidden gap-6 md:flex">
           {links.map((link) => (
             <li key={link.href}>
               <Link href={link.href} className="text-sm font-medium text-gray-700 hover:text-gray-900">
@@ -25,7 +30,50 @@ export function Navbar() {
             </li>
           ))}
         </ul>
+        <button
+          type="button"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          onClick={() => setOpen((current) => !current)}
+          className="inline-flex items-center justify-center rounded-md p-2 text-gray-700 md:hidden"
+        >
+          <svg
+            viewBox="0 0 24 24"
+            width="24"
+            height="24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            aria-hidden="true"
+          >
+            {open ? (
+              <path d="M6 6l12 12M18 6l-12 12" strokeLinecap="round" />
+            ) : (
+              <path d="M4 6h16M4 12h16M4 18h16" strokeLinecap="round" />
+            )}
+          </svg>
+        </button>
       </nav>
+      {open && (
+        <ul
+          id="mobile-menu"
+          aria-label="Mobile navigation"
+          className="space-y-1 border-t border-gray-200 px-6 py-4 md:hidden"
+        >
+          {links.map((link) => (
+            <li key={link.href}>
+              <Link
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className="block py-2 text-sm font-medium text-gray-700 hover:text-gray-900"
+              >
+                {link.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
     </header>
   )
 }

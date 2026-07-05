@@ -11,11 +11,11 @@ export interface ButtonProps {
 }
 
 const baseClasses =
-  "inline-flex items-center justify-center rounded-md px-5 py-2.5 text-sm font-semibold transition-colors"
+  "inline-flex items-center justify-center rounded px-6 py-3 text-sm font-medium uppercase tracking-wide transition-opacity hover:opacity-90"
 
 const variantClasses = {
-  primary: "bg-blue-600 text-white hover:bg-blue-700",
-  secondary: "bg-white text-blue-600 border border-blue-600 hover:bg-blue-50",
+  primary: "bg-brand-gradient text-white",
+  secondary: "bg-white text-brand-purple border border-brand-purple",
 }
 
 export function Button({

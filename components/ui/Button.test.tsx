@@ -15,9 +15,14 @@ describe("Button", () => {
     expect(screen.getByRole("link", { name: "Contact us" })).toHaveAttribute("href", "/contact")
   })
 
+  it("applies the primary variant's brand gradient class", () => {
+    render(<Button>Primary</Button>)
+    expect(screen.getByRole("button")).toHaveClass("bg-brand-gradient")
+  })
+
   it("applies the secondary variant class", () => {
     render(<Button variant="secondary">Secondary</Button>)
-    expect(screen.getByRole("button")).toHaveClass("bg-white")
+    expect(screen.getByRole("button")).toHaveClass("border-brand-purple")
   })
 
   it("disables the button when disabled is true", () => {

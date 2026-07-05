@@ -9,6 +9,8 @@ export default function AboutPage() {
       <Hero
         title="Outstanding solutions delivered by amazing PEOPLE"
         subtitle="Meet the leadership team behind .ppl Solutions, Inc."
+        backgroundImage="/images/hero/about.png"
+        highlight="PEOPLE"
       />
       <MissionVision />
       <section className="py-16">

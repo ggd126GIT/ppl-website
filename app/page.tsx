@@ -11,6 +11,8 @@ export default function Home() {
         subtitle="Your achievement is proof of our dedication to every client's success."
         ctaLabel="Request a Consultation"
         ctaHref="#discovery-form"
+        backgroundImage="/images/hero/home.png"
+        highlight=".ppl"
       />
       <ThreeDsStrategy />
       <ThreeEsAdvantage />

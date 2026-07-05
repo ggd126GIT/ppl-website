@@ -9,4 +9,11 @@ describe("ThreeDsStrategy", () => {
     expect(screen.getByText("Design")).toBeInTheDocument()
     expect(screen.getByText("Deliver")).toBeInTheDocument()
   })
+
+  it("renders an icon badge for each phase", () => {
+    render(<ThreeDsStrategy />)
+    expect(screen.getByRole("img", { name: "Discover icon" })).toBeInTheDocument()
+    expect(screen.getByRole("img", { name: "Design icon" })).toBeInTheDocument()
+    expect(screen.getByRole("img", { name: "Deliver icon" })).toBeInTheDocument()
+  })
 })

@@ -18,7 +18,13 @@ const steps = [
 export default function ReferralPage() {
   return (
     <main>
-      <Hero eyebrow="Referral Partner Program" title="Come and grow with us!" subtitle="Earn rewards by referring new clients to .ppl Solutions." />
+      <Hero
+        eyebrow="Referral Partner Program"
+        title="Come and grow with us!"
+        subtitle="Earn rewards by referring new clients to .ppl Solutions."
+        backgroundImage="/images/hero/referral.png"
+        highlight="grow"
+      />
       <section className="py-16">
         <div className="mx-auto max-w-4xl px-6">
           <h2 className="text-2xl font-bold text-gray-900">How It Works</h2>

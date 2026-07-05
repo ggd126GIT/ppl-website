@@ -18,4 +18,17 @@ describe("Hero", () => {
     render(<Hero title="Title" subtitle="Subtitle" />)
     expect(screen.queryByRole("link")).not.toBeInTheDocument()
   })
+
+  it("renders the highlighted portion of the title in gold when backgroundImage and highlight are provided", () => {
+    render(
+      <Hero
+        title="Power your business with .ppl"
+        subtitle="Subtitle"
+        backgroundImage="/images/hero/home.png"
+        highlight=".ppl"
+      />
+    )
+    const heading = screen.getByRole("heading", { name: "Power your business with .ppl" })
+    expect(heading.querySelector(".text-brand-gold")).toHaveTextContent(".ppl")
+  })
 })

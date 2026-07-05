@@ -5,7 +5,12 @@ import { DiscoveryForm } from "@/components/sections/DiscoveryForm"
 export default function ContactPage() {
   return (
     <main>
-      <Hero title="Get in Touch" subtitle="Have a question or ready to get started? Reach out to our team." />
+      <Hero
+        title="Get in Touch"
+        subtitle="Have a question or ready to get started? Reach out to our team."
+        backgroundImage="/images/hero/contact.png"
+        highlight="Touch"
+      />
       <section className="py-16">
         <div className="mx-auto max-w-2xl px-6">
           <ContactForm />

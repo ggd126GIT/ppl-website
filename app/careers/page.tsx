@@ -6,7 +6,12 @@ import { jobs } from "@/data/jobs"
 export default function CareersPage() {
   return (
     <main>
-      <Hero title="Careers at .ppl Solutions" subtitle="Join a hybrid work set up built around your growth." />
+      <Hero
+        title="Careers at .ppl Solutions"
+        subtitle="Join a hybrid work set up built around your growth."
+        backgroundImage="/images/hero/careers.png"
+        highlight=".ppl"
+      />
       <section className="py-16">
         <div className="mx-auto max-w-4xl px-6">
           <div className="grid gap-6">

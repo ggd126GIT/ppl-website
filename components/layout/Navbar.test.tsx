@@ -1,8 +1,25 @@
-import { describe, it, expect } from "vitest"
+import { describe, it, expect, vi } from "vitest"
 import { render, screen, fireEvent, within } from "@testing-library/react"
 import { Navbar } from "./Navbar"
 
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/careers",
+}))
+
 describe("Navbar", () => {
+  it("highlights the link matching the current route", () => {
+    render(<Navbar />)
+    expect(screen.getByRole("link", { name: "Careers" })).toHaveClass("text-brand-purple")
+    expect(screen.getByRole("link", { name: "About" })).not.toHaveClass("text-brand-purple")
+  })
+
+  it("renders the .ppl logo linking to the homepage", () => {
+    render(<Navbar />)
+    const logoLink = screen.getByRole("link", { name: /\.ppl solutions/i })
+    expect(logoLink).toHaveAttribute("href", "/")
+    expect(within(logoLink).getByRole("img", { name: /\.ppl solutions/i })).toBeInTheDocument()
+  })
+
   it("renders a link to every top-level page", () => {
     render(<Navbar />)
     expect(screen.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/")

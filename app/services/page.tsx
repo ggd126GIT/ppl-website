@@ -9,7 +9,12 @@ import { industries } from "@/data/industries"
 export default function ServicesPage() {
   return (
     <main>
-      <Hero title="Our Services" subtitle="Outsourcing solutions tailored to your business." />
+      <Hero
+        title="Our Services"
+        subtitle="Outsourcing solutions tailored to your business."
+        backgroundImage="/images/hero/services.png"
+        highlight="Services"
+      />
       <section className="py-16">
         <div className="mx-auto max-w-6xl px-6">
           <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">

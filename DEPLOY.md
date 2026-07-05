@@ -18,6 +18,10 @@ server {
     listen 443 ssl;
     server_name pplsolutionsinc.com www.pplsolutionsinc.com;
 
+    # CV uploads are capped at 2MB by the app; Nginx's 1MB default would
+    # reject valid uploads before they reach Node, so raise it with headroom.
+    client_max_body_size 3m;
+
     location /_next/static/ {
         alias /var/www/ppl-website/.next/static/;
         expires 1y;

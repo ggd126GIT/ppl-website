@@ -8,11 +8,19 @@ export function CookieBanner() {
   const [accepted, setAccepted] = useState(true)
 
   useEffect(() => {
-    setAccepted(window.localStorage.getItem(STORAGE_KEY) === "true")
+    try {
+      setAccepted(window.localStorage.getItem(STORAGE_KEY) === "true")
+    } catch {
+      setAccepted(false)
+    }
   }, [])
 
   function handleAccept() {
-    window.localStorage.setItem(STORAGE_KEY, "true")
+    try {
+      window.localStorage.setItem(STORAGE_KEY, "true")
+    } catch {
+      // Silently ignore storage errors; still hide the banner
+    }
     setAccepted(true)
   }
 

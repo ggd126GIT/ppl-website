@@ -21,21 +21,20 @@ blocking the rest of the site from shipping on time.
 - Remove the Footer link at `components/layout/Footer.tsx` (currently lines 15-16, "Referral Program" → `/resources/referral`).
 - No redirect — the old URL should 404 normally. Not indexed heavily enough to warrant a redirect per user's explicit choice.
 
-### 2. Job postings re-sync
-- WebFetch the live `pplsolutionsinc.com/careers` page.
-- Diff against the current 4 listings in `data/jobs.ts` (Network Administrator, DBA — SQL Server Administrator, German-Speakers Helpdesk, AutoSys Administrator, captured 2026-07-05).
-- Add any new postings, remove any that have closed, and refresh duty descriptions / posted / closes dates to match what's currently live.
-- Keep the existing `Job` data shape (`data/jobs.ts`) and `JobCard` component as-is — this is a data-only refresh.
+### 2. Job postings — refresh dates only
+- **Investigated 2026-07-08:** WebFetched the live `pplsolutionsinc.com/careers` page. Its titles and duty descriptions substantively match the current 4 listings in `data/jobs.ts` (Network Administrator, DBA — SQL Server Administrator, German-Speakers Helpdesk, AutoSys Administrator), but its posted/closes dates are stale (showing August 2024, already long expired) and it lists a duplicate "Network Administrator Skybox" entry with conflicting dates — not a trustworthy source for dates. Per user decision: keep the current 4 titles/descriptions verbatim, only refresh `posted`/`closes` dates to realistic near-term values (same ~30-day-open pattern as before, all still open as of 2026-07-08).
+- New dates (replacing the 2026-06-22..2026-07-01 posted range currently in the file):
+  - `network-administrator`: posted `2026-06-20`, closes `2026-07-20`
+  - `dba-sql-server-administrator`: posted `2026-06-24`, closes `2026-07-24`
+  - `german-speakers-helpdesk`: posted `2026-06-29`, closes `2026-07-29`
+  - `autosys-administrator`: posted `2026-07-03`, closes `2026-08-02`
+- Everything else in `data/jobs.ts` (ids, titles, mode, description text) is unchanged.
 
-### 3. Mission / Vision / Values re-sync
-- WebFetch the live `pplsolutionsinc.com/about` page.
-- Replace the hardcoded Mission paragraph, Vision paragraph, and the 7-item Core Values list (title + description each) in `components/sections/MissionVision.tsx` with whatever is currently live.
-- Layout/structure of the component is unchanged — this is a copy-only refresh. If the live site has a different number of core values than 7, match that count exactly rather than preserving 7.
+### 3. Mission / Vision / Values — verified, no change needed
+- **Investigated 2026-07-08:** WebFetched the live `pplsolutionsinc.com/about` page. The Mission and Vision paragraphs in `components/sections/MissionVision.tsx` already match the live site's substance almost word-for-word (trivial wording variance only, not worth changing). The live site presents Core Values as narrative prose rather than discrete items, but its themes map cleanly onto the current 7-card structure (Respect, Collaboration, Innovation, Customer Focus, Excellence, Agility, Integrity). Per user decision: keep the current 7-card structure and current wording as-is. **No code changes required for this item** — dropped from the Phase 1 task list.
 
-### 4. Services offerings copy refresh
-- WebFetch the live `pplsolutionsinc.com/services` page.
-- Refresh the 4 `description` fields in `data/services.ts` (Sales and Lead Generation, Customer Support, Technical Support, Back-Office Support) to match current live wording.
-- Do not add, remove, or rename services, and do not change `id` or `icon` fields — those stay stable since other code/tests may reference them.
+### 4. Services offerings copy — verified, no change needed
+- **Investigated 2026-07-08:** Rendered the live `pplsolutionsinc.com/services` page with Playwright and triggered each service's hover state. The live site has no descriptive text for any of the 4 services at all (just title/icon labels) — nothing exists there to sync against. Per user decision: keep the current 4 descriptions in `data/services.ts` as-is. **No code changes required for this item** — dropped from the Phase 1 task list.
 
 ### 5. FAQ visual polish
 - Redesign `components/sections/FaqAccordion.tsx` presentation only:
@@ -65,7 +64,7 @@ blocking the rest of the site from shipping on time.
 
 Consistent with the rest of the codebase (Vitest + Testing Library):
 - Referral removal: verify the route 404s (or is simply absent) and no test references it; Footer test updated to not expect the link.
-- Jobs/Mission-Vision/Services: existing data-shape tests (`data/jobs.test.ts`, `data/services.test.ts`) continue to pass against refreshed content; no new test framework needed since these are content-only changes to already-tested data shapes.
+- Jobs: existing `data/jobs.test.ts` data-shape assertions (date format, required fields, no duplicate ids) continue to pass against the refreshed dates; no new test framework needed.
 - FAQ: existing `FaqAccordion.test.tsx` behavioral assertions (mount/unmount, `aria-expanded`) must continue to pass; add/adjust only what's needed to reflect new markup (e.g. chevron element) without changing the tested behavior.
 - Cookie banner: new test file covering initial render, accept-and-dismiss, and persistence (re-render / reload shows it stays dismissed).
 

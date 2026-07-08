@@ -12,9 +12,6 @@ export function Footer() {
           <Link href="/resources/faq" className="hover:text-gray-900">
             FAQ
           </Link>
-          <Link href="/resources/referral" className="hover:text-gray-900">
-            Referral Program
-          </Link>
           <Link href="/contact" className="hover:text-gray-900">
             Contact
           </Link>

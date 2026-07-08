@@ -2,3 +2,6 @@ node_modules
 .next
 .env.local
 uploads/
+.next-dev.log
+.superpowers/
+next-env.d.ts

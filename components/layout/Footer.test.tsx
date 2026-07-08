@@ -13,12 +13,4 @@ describe("Footer", () => {
     expect(screen.getAllByText(/.ppl Solutions, Inc\./).length).toBeGreaterThan(0)
     expect(screen.getByText(new RegExp(String(new Date().getFullYear())))).toBeInTheDocument()
   })
-
-  it("renders a link to the referral program", () => {
-    render(<Footer />)
-    expect(screen.getByRole("link", { name: /referral/i })).toHaveAttribute(
-      "href",
-      "/resources/referral"
-    )
-  })
 })
